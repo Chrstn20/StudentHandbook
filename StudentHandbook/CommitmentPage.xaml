@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentHandbook.CommitmentPage"
+             Title="CommitmentPage">
+    <VerticalStackLayout Padding="30" Spacing="15">
+        <Label Text="STUDENT COMMITMENT FORM" 
+           FontSize="20" FontAttributes="Bold" HorizontalOptions="Center" 
+           TextColor="{StaticResource PWUMaroon}" />
+
+        <Label Text="Having read and understood the entirety of the Student Handbook, I agree to abide by the University policies and regulations..." 
+           FontSize="14" HorizontalTextAlignment="Center" />
+
+        <!-- Summary of Info from Previous Page -->
+        <Frame BackgroundColor="#F5F5F5" BorderColor="{StaticResource PWUMaroon}">
+            <VerticalStackLayout>
+                <Label Text="Student: [Student Name from Profile]" FontAttributes="Italic" />
+                <Label Text="Course &amp; Section: [Course from Profile]" FontAttributes="Italic" />
+            </VerticalStackLayout>
+        </Frame>
+
+        <!-- Digital Agreement -->
+        <HorizontalStackLayout Spacing="10" HorizontalOptions="Center">
+            <CheckBox x:Name="AgreeCheckBox" Color="{StaticResource PWUMaroon}" />
+            <Label Text="I agree and commit to these terms." VerticalOptions="Center" />
+        </HorizontalStackLayout>
+
+        <Button Text="Enter Handbook" 
+            IsEnabled="{Binding Source={x:Reference AgreeCheckBox}, Path=IsChecked}"
+            BackgroundColor="{StaticResource PWUMaroon}"
+            TextColor="White"
+            Clicked="OnEnterHandbookClicked" />
+    </VerticalStackLayout>
+</ContentPage>

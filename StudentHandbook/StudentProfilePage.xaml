@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentHandbook.StudentProfilePage"
+             Title="StudentProfilePage">
+    <!-- This layout mimics the structure of IMG_20260514_234443_199.jpg -->
+    <VerticalStackLayout Padding="20" Spacing="15">
+
+        <!-- Branding from the top of the page -->
+        <Image Source="pwu_cdcec_logo.png" HeightRequest="100" />
+        <Label Text="The School for Modern Heroes" 
+           HorizontalOptions="Center" 
+           FontAttributes="Italic" 
+           TextColor="{StaticResource PWUDarkGray}" />
+
+        <Label Text="STUDENT PROFILE" 
+           FontSize="24" 
+           FontAttributes="Bold" 
+           HorizontalOptions="Center" 
+           Margin="0,20" />
+
+        <!-- Interactive Fields -->
+        <Label Text="Full Name" FontSize="12" TextColor="{StaticResource PWUMaroon}" />
+        <Entry Placeholder="Enter your name" />
+
+        <Grid ColumnDefinitions="*,*">
+            <VerticalStackLayout Grid.Column="0" Margin="0,0,5,0">
+                <Label Text="Course" FontSize="12" />
+                <Entry Placeholder="e.g. BS Nursing" />
+            </VerticalStackLayout>
+
+            <VerticalStackLayout Grid.Column="1" Margin="5,0,0,0">
+                <Label Text="Student No." FontSize="12" />
+                <Entry Placeholder="2026-XXXX" Keyboard="Numeric" />
+            </VerticalStackLayout>
+        </Grid>
+
+        <Label Text="Address" FontSize="12" />
+        <Entry Placeholder="Your residential address" />
+
+        <Label Text="Telephone/Cellphone Nos." FontSize="12" />
+        <Entry Placeholder="0912..." Keyboard="Telephone" />
+
+        <Button x:Name="SaveProfileBtn"
+        Text="Save Profile" 
+        BackgroundColor="{StaticResource PWUMaroon}"
+        TextColor="White"
+        Margin="0,20"
+        Clicked="OnSaveAndNavigateClicked" />
+
+        <!-- At the bottom of your StudentProfilePage.xaml layout -->
+        <Button Text="Next: Commitment Form"
+        Clicked="OnNextClicked"
+        BackgroundColor="{StaticResource PWUMaroon}"
+        TextColor="White"
+        CornerRadius="10"
+        Margin="0,20,0,0" />
+    </VerticalStackLayout>
+</ContentPage>

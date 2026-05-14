@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentHandbook.WelcomePage"
+             Title="President's Message">
+
+    <ScrollView Padding="25">
+        <VerticalStackLayout Spacing="15">
+
+            <!-- President's Image Placeholder -->
+            <Image Source="president_benitez.jpg" 
+                   HeightRequest="180" 
+                   HorizontalOptions="Start" />
+
+            <Label Text="Welcome to PWU" 
+                   FontSize="22" 
+                   FontAttributes="Bold" 
+                   TextColor="{StaticResource PWUMaroon}" />
+
+            <!-- Main Body Text from IMG_20260515_003604_624.jpg -->
+            <Label Text="You are all heirs to a noble enterprise. Founded almost 100 years ago, the school's mission is to provide Filipinos with the best education that prepares them for civic and moral responsibility..." 
+                   LineHeight="1.5" 
+                   FontSize="15" 
+                   TextColor="Black" />
+
+            <Label Text="As PWU moves to its centennial in 2019, it hopes to strengthen the culture of inquiry and research..." 
+                   LineHeight="1.5" 
+                   FontSize="15" 
+                   TextColor="Black" />
+
+            <Label Text="This is the challenge to which you have been called. Once again, welcome to PWU family." 
+                   FontAttributes="Italic" 
+                   Margin="0,10" />
+
+            <!-- Signature Section -->
+            <VerticalStackLayout Margin="0,20">
+                <Label Text="FRANCISCO B. BENITEZ" 
+                       FontAttributes="Bold" 
+                       FontSize="16" />
+                <Label Text="University President" 
+                       FontSize="14" />
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

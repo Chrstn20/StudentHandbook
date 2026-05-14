@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<Shell
+    x:Class="StudentHandbook.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:StudentHandbook"
+    Shell.FlyoutBehavior="Flyout"
+    Shell.FlyoutBackgroundColor="White">
+
+    <Shell.Resources>
+        <ResourceDictionary>
+            <DataTemplate x:Key="FlyoutMenuItemTemplate">
+                <Grid ColumnDefinitions="0.2*, 0.8*" Padding="10">
+                    <VisualStateManager.VisualStateGroups>
+                        <VisualStateGroupList>
+                            <VisualStateGroup x:Name="CommonStates">
+                                <VisualState x:Name="Normal" />
+                                <VisualState x:Name="Selected">
+                                    <VisualState.Setters>
+                                        <Setter Property="BackgroundColor" Value="{StaticResource PWUMaroon}" />
+                                    </VisualState.Setters>
+                                </VisualState>
+                            </VisualStateGroup>
+                        </VisualStateGroupList>
+                    </VisualStateManager.VisualStateGroups>
+
+                    <Image Source="{Binding Icon}" HeightRequest="20" WidthRequest="20" VerticalOptions="Center"/>
+
+                    <Label Grid.Column="1" 
+                           Text="{Binding Title}" 
+                           VerticalOptions="Center" 
+                           TextColor="Black" 
+                           Margin="10,0,0,0">
+                        <VisualStateManager.VisualStateGroups>
+                            <VisualStateGroupList>
+                                <VisualStateGroup x:Name="CommonStates">
+                                    <VisualState x:Name="Selected">
+                                        <VisualState.Setters>
+                                            <Setter Property="TextColor" Value="White" />
+                                        </VisualState.Setters>
+                                    </VisualState>
+                                </VisualStateGroup>
+                            </VisualStateGroupList>
+                        </VisualStateManager.VisualStateGroups>
+                    </Label>
+                </Grid>
+            </DataTemplate>
+        </ResourceDictionary>
+    </Shell.Resources>
+
+    <!-- Apply the Template to your items using the Resource Key -->
+    <Shell.ItemTemplate>
+        <StaticResource Key="FlyoutMenuItemTemplate" />
+    </Shell.ItemTemplate>
+    <FlyoutItem Title="Dashboard">
+        <ShellContent ContentTemplate="{DataTemplate local:DashboardPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Educational Philosophy">
+        <ShellContent ContentTemplate="{DataTemplate local:PhilosophyPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Academic Policies">
+        <ShellContent ContentTemplate="{DataTemplate local:PoliciesPage}" />
+    </FlyoutItem>
+</Shell>

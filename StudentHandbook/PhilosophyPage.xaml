@@ -1,0 +1,26 @@
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="StudentHandbook.PhilosophyPage"
+             Title="Philosophy">
+    <ScrollView Padding="20">
+        <VerticalStackLayout Spacing="15">
+            <Label Text="ARTICLE ONE" FontSize="12" TextColor="Gray" />
+            <Label Text="PWU's Educational Philosophy" 
+                   FontSize="20" FontAttributes="Bold" 
+                   TextColor="{StaticResource PWUMaroon}" />
+
+            <!-- Section 1 from IMG_20260515_010131_862.jpg -->
+            <Frame BorderColor="LightGray" CornerRadius="10">
+                <VerticalStackLayout Spacing="5">
+                    <Label Text="Section 1" FontAttributes="Bold" />
+                    <Label Text="• The Vision of the Founders" />
+                    <Label Text="• Educational Mandate" />
+                    <Label Text="• Enduring Educational Legacy" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Label Text="[Content from Article One will be digitized here]" 
+                   FontAttributes="Italic" HorizontalOptions="Center" Margin="0,20" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
